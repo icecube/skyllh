@@ -181,21 +181,7 @@ class DataField:
 
     def __str__(self):
         """Pretty string representation of this DataField instance."""
-        dtype = 'None'
-        vmin = np.nan
-        vmax = np.nan
-
-        if self._values is not None:
-            dtype = str(self._values.dtype)
-            vmin = np.min(self._values)
-            vmax = np.max(self._values)
-
-        s = f'{classname(self)}: {self.name}: '
-        s += '{dtype: '
-        s += f'{dtype}, vmin: {vmin: .3e}, vmax: {vmax: .3e}'
-        s += '}'
-
-        return s
+        return f'{classname(self)}: {self.name}: {dsp.array_summary(self._values)}'
 
     def _get_desired_dtype(self, tdm):
         """Retrieves the data type this field should have. It's ``None``, if no

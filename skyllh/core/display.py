@@ -2,6 +2,8 @@
 displaying.
 """
 
+import numpy as np
+
 # Define the width (number of characters) of the display.
 PAGE_WIDTH = 80
 
@@ -40,3 +42,27 @@ def add_leading_text_line_padding(padwidth: int, text: str) -> str:
         The text where each line is padded with the given number of whitespaces.
     """
     return '\n'.join([' ' * padwidth + line for line in text.split('\n')])
+
+
+def array_summary(arr: np.ndarray | None) -> str:
+    """Creates a one-line summary of the given array for pretty printing.
+
+    The value range is shown for boolean and numeric arrays. Empty arrays and
+    arrays of other types, e.g. structured arrays, have no printable range, so
+    their size is shown instead.
+
+    Parameters
+    ----------
+    arr
+        The array to summarize, or None if there are no values yet.
+
+    Returns
+    -------
+    s
+        The summary of the array.
+    """
+    if arr is None:
+        return f'{{dtype: None, vmin: {np.nan: .3e}, vmax: {np.nan: .3e}}}'
+    if arr.size == 0 or arr.dtype.kind not in 'biufc':
+        return f'{{dtype: {arr.dtype!s}, size: {arr.size}}}'
+    return f'{{dtype: {arr.dtype!s}, vmin: {np.min(arr): .3e}, vmax: {np.max(arr): .3e}}}'
