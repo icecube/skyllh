@@ -181,24 +181,7 @@ class DataField:
 
     def __str__(self):
         """Pretty string representation of this DataField instance."""
-        s = f'{classname(self)}: {self.name}: '
-        dtype = 'None'
-        vmin = np.nan
-        vmax = np.nan
-
-        if self._values is not None:
-            dtype = str(self._values.dtype)
-            if self._values.dtype.names is not None:
-                # Structured records have no scalar ordering.
-                return s + f'{{dtype: {dtype}, size: {self._values.size}}}'
-            vmin = np.min(self._values)
-            vmax = np.max(self._values)
-
-        s += '{dtype: '
-        s += f'{dtype}, vmin: {vmin: .3e}, vmax: {vmax: .3e}'
-        s += '}'
-
-        return s
+        return f'{classname(self)}: {self.name}: {dsp.array_summary(self._values)}'
 
     def _get_desired_dtype(self, tdm):
         """Retrieves the data type this field should have. It's ``None``, if no

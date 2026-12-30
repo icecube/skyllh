@@ -1186,23 +1186,14 @@ class DataFieldRecordArray:
         """
         (size, prefix) = get_byte_size_prefix(sys.getsizeof(self))
 
-        max_field_name_len = np.max([len(fname) for fname in self._field_name_list])
+        max_field_name_len = max((len(fname) for fname in self._field_name_list), default=0)
 
         # Generates a pretty string representation of the given field name.
         def _pretty_str_field(name):
             """Creates a pretty string representation of the data field with the
             given name.
             """
-            field = self._data_fields[name]
-            s = (
-                f'{name.ljust(max_field_name_len)}: '
-                '{'
-                f'dtype: {field.dtype!s}, '
-                f'vmin: {np.min(field):.3e}, '
-                f'vmax: {np.max(field)}'
-                '}'
-            )
-            return s
+            return f'{name.ljust(max_field_name_len)}: {dsp.array_summary(self._data_fields[name])}'
 
         indent_str = ' ' * dsp.INDENTATION_WIDTH
         s = (
